@@ -1,0 +1,8 @@
+{
+  "name": "amazon-price-per-count",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "mkdir -p dist && cp manifest.json content.js content.css quickview.js quickview.css popup.html popup.js dist/ && cp -r icons dist/",
+    "zip": "bun run build && cd dist && zip -r ../amazon-price-per-count.zip ."
+  }
+}

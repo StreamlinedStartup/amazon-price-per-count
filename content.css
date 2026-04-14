@@ -1,0 +1,253 @@
+/* =========================================================================
+   Price Per Count Badge
+   ========================================================================= */
+
+.ppc-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 100;
+
+  background-color: rgba(0, 0, 0, 0.78);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 4px;
+
+  pointer-events: auto;
+  cursor: default;
+  user-select: none;
+
+  opacity: 0;
+  animation: ppc-fade-in 0.2s ease-out forwards;
+}
+
+@keyframes ppc-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ppc-badge:hover {
+  background-color: rgba(0, 0, 0, 0.92);
+}
+
+/* =========================================================================
+   Togglable cleanup — applied to <body> by JS via class toggles
+   ========================================================================= */
+
+/* --- Hide coupon badges --- */
+body.ppc-hide-coupons .s-coupon-container,
+body.ppc-hide-coupons .s-coupon-unclipped,
+body.ppc-hide-coupons .s-coupon-highlight-color {
+  display: none !important;
+}
+
+/* --- Hide sponsored banner ads, video ads, brand placements --- */
+body.ppc-hide-sponsored-banners [data-component-type="sp-sponsored-result"],
+body.ppc-hide-sponsored-banners .AdHolder,
+body.ppc-hide-sponsored-banners div[cel_widget_id*="sb-video"],
+body.ppc-hide-sponsored-banners div.VIDEO_SINGLE_PRODUCT,
+body.ppc-hide-sponsored-banners span[data-component-type="sbv-video-single-product"],
+body.ppc-hide-sponsored-banners [data-cel-widget*="adplacements"],
+body.ppc-hide-sponsored-banners div[cel_widget_id*="multi-brand-creative"],
+body.ppc-hide-sponsored-banners [data-elementid="sb-headline"],
+body.ppc-hide-sponsored-banners span[data-component-type="s-ads-metrics"],
+body.ppc-hide-sponsored-banners div[data-ad-feedback],
+body.ppc-hide-sponsored-banners div.s-main-slot [data-component-type="s-search-result"]:has(.s-widget-sponsored-label-text),
+body.ppc-hide-sponsored-banners div.s-main-slot [data-component-type="s-search-result"]:has(.puis-sponsored-label-text),
+body.ppc-hide-sponsored-banners div.s-main-slot div.s-card-container:has(.s-widget-sponsored-label-text),
+body.ppc-hide-sponsored-banners div.s-main-slot div.s-card-container:has(.puis-sponsored-label-text),
+body.ppc-hide-sponsored-banners div.s-main-slot div.s-widget-container:has(.s-widget-sponsored-label-text),
+body.ppc-hide-sponsored-banners div.s-main-slot div.s-searchgrid-carousel:has(.s-widget-sponsored-label-text) {
+  display: none !important;
+}
+
+/* --- Hide editorial recommendations, carousels, "Items you may like" --- */
+body.ppc-hide-carousels [data-feature-name="sims-discoveryAndInspiration"],
+body.ppc-hide-carousels #discovery-and-inspiration_feature_div,
+body.ppc-hide-carousels [data-feature-name="sims-simsContainer"],
+body.ppc-hide-carousels [data-feature-name="sims-productBundle"],
+body.ppc-hide-carousels [data-ad-creative-list],
+body.ppc-hide-carousels [data-cel-widget*="p13n"],
+body.ppc-hide-carousels #rhf-shoveler,
+body.ppc-hide-carousels [cel_widget_id*="MAIN-SHOPPING_ADVISER"],
+body.ppc-hide-carousels [cel_widget_id*="MAIN-FEATURED_ASINS"],
+body.ppc-hide-carousels [cel_widget_id*="MAIN-VIDEO"],
+body.ppc-hide-carousels .s-main-slot > div:has(> h2:only-child) {
+  display: none !important;
+}
+
+/* --- Hide deal badges (Limited Time Deal, Lightning Deal) --- */
+body.ppc-hide-deal-badges .a-badge[data-a-badge-type="deal"],
+body.ppc-hide-deal-badges .a-badge-supplementary-text {
+  display: none !important;
+}
+
+/* --- Hide Climate Pledge / sustainability (CSS supplement to JS) --- */
+body.ppc-hide-climate-badge .puis-clean-energy-badge,
+body.ppc-hide-climate-badge .s-climate-pledge-badge,
+body.ppc-hide-climate-badge .s-cpf-badge,
+body.ppc-hide-climate-badge [data-component-type="s-search-result"] .a-section:has(a[href*="climatepledgefriendly"]) {
+  display: none !important;
+}
+
+/* =========================================================================
+   Settings Panel (in-page gear icon)
+   ========================================================================= */
+
+.ppc-settings-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10000;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  background: #131921;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.ppc-settings-btn:hover {
+  background: #232f3e;
+  transform: scale(1.05);
+}
+
+.ppc-settings-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.ppc-panel {
+  position: fixed;
+  bottom: 68px;
+  right: 20px;
+  z-index: 10000;
+  width: 280px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  transform-origin: bottom right;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.ppc-panel[hidden] {
+  display: block !important;
+  opacity: 0;
+  transform: scale(0.95) translateY(4px);
+  pointer-events: none;
+}
+
+.ppc-panel:not([hidden]) {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.ppc-panel-header {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.ppc-panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #131921;
+  letter-spacing: -0.01em;
+}
+
+.ppc-panel-subtitle {
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.ppc-panel-body {
+  padding: 8px 0;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.ppc-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.ppc-toggle-row:hover {
+  background: #f7f7f7;
+}
+
+.ppc-toggle-label {
+  font-size: 12.5px;
+  color: #333;
+  line-height: 1.3;
+  flex: 1;
+  margin-right: 12px;
+  user-select: none;
+}
+
+.ppc-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.ppc-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.ppc-switch-track {
+  position: absolute;
+  inset: 0;
+  background: #d1d5db;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+
+.ppc-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.ppc-switch input:checked + .ppc-switch-track {
+  background: #131921;
+}
+
+.ppc-switch input:checked + .ppc-switch-track::after {
+  transform: translateX(16px);
+}

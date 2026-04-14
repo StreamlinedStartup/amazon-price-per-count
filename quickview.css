@@ -1,0 +1,586 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap");
+
+/* =========================================================================
+   Trigger Button
+   ========================================================================= */
+
+.ppc-qv-trigger {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  z-index: 101;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+  color: #6b6159;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease, box-shadow 0.15s ease;
+  pointer-events: auto;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.ppc-qv-trigger svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-component-type="s-search-result"]:hover .ppc-qv-trigger,
+.ppc-qv-trigger:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ppc-qv-trigger:hover {
+  color: #c96442;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transform: scale(1.08);
+}
+
+.ppc-qv-trigger:active { transform: scale(0.95); }
+
+/* =========================================================================
+   Backdrop
+   ========================================================================= */
+
+.ppc-qv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(26, 23, 21, 0.25);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.ppc-qv-backdrop.ppc-qv-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =========================================================================
+   Modal
+   ========================================================================= */
+
+.ppc-qv-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 10001;
+  width: 680px;
+  max-width: calc(100vw - 48px);
+  max-height: 85vh;
+  transform: translate(-50%, -50%) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+
+  background: #faf8f5;
+  border-radius: 14px;
+  border: 1px solid #ebe6e0;
+  box-shadow: 0 20px 60px rgba(26, 23, 21, 0.12), 0 1px 3px rgba(26, 23, 21, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "DM Sans", -apple-system, sans-serif;
+  color: #1a1715;
+}
+
+.ppc-qv-modal.ppc-qv-open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =========================================================================
+   Close
+   ========================================================================= */
+
+.ppc-qv-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #a69d93;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ppc-qv-close:hover {
+  background: #f0ebe5;
+  color: #1a1715;
+}
+
+.ppc-qv-close svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+/* =========================================================================
+   Scrollable body
+   ========================================================================= */
+
+.ppc-qv-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 28px 32px 32px;
+  scrollbar-width: thin;
+  scrollbar-color: #ddd7d0 transparent;
+}
+
+.ppc-qv-body::-webkit-scrollbar { width: 5px; }
+.ppc-qv-body::-webkit-scrollbar-track { background: transparent; }
+.ppc-qv-body::-webkit-scrollbar-thumb { background: #ddd7d0; border-radius: 3px; }
+
+/* =========================================================================
+   Title
+   ========================================================================= */
+
+.ppc-qv-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #1a1715;
+  margin: 0 36px 0 0;
+  text-decoration: none;
+  display: block;
+  opacity: 0;
+  animation: ppc-qv-up 0.4s ease forwards 0.06s;
+}
+
+.ppc-qv-title:hover { color: #c96442; }
+
+/* =========================================================================
+   Price + Rating row
+   ========================================================================= */
+
+.ppc-qv-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  opacity: 0;
+  animation: ppc-qv-up 0.4s ease forwards 0.12s;
+}
+
+.ppc-qv-price {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1a1715;
+}
+
+.ppc-qv-per-unit {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: #1a1715;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.ppc-qv-list-price {
+  font-size: 13px;
+  color: #a69d93;
+  text-decoration: line-through;
+}
+
+.ppc-qv-rating-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.ppc-qv-stars { display: flex; gap: 1px; }
+.ppc-qv-star { width: 14px; height: 14px; }
+.ppc-qv-star-filled { fill: #d4a04c; }
+.ppc-qv-star-half { fill: url(#ppc-sh); }
+.ppc-qv-star-empty { fill: #e0dbd5; }
+
+.ppc-qv-rating-num { font-size: 13px; font-weight: 700; color: #d4a04c; }
+.ppc-qv-rating-count { font-size: 11px; color: #a69d93; }
+
+/* =========================================================================
+   Add to Cart + Shipping row
+   ========================================================================= */
+
+.ppc-qv-action-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 16px;
+  opacity: 0;
+  animation: ppc-qv-up 0.4s ease forwards 0.16s;
+}
+
+.ppc-qv-atc {
+  border: none;
+  border-radius: 8px;
+  background: #c96442;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 11px 24px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.ppc-qv-atc:hover { background: #b85a39; }
+.ppc-qv-atc:active { transform: scale(0.98); }
+
+.ppc-qv-atc.ppc-qv-atc-done {
+  background: #3d7a5a;
+  pointer-events: none;
+}
+
+.ppc-qv-atc.ppc-qv-atc-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ppc-qv-shipping {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  background: #f0ebe5;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ppc-qv-shipping-icon {
+  width: 15px;
+  height: 15px;
+  stroke: #c96442;
+  fill: none;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+.ppc-qv-shipping-text {
+  font-size: 11.5px;
+  color: #6b6159;
+  line-height: 1.3;
+}
+
+.ppc-qv-shipping-text strong { color: #1a1715; font-weight: 600; }
+
+.ppc-qv-prime-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #00a8e1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-left: 4px;
+}
+
+/* =========================================================================
+   Divider
+   ========================================================================= */
+
+.ppc-qv-divider {
+  height: 1px;
+  background: #ebe6e0;
+  margin: 20px 0;
+}
+
+/* =========================================================================
+   Section label
+   ========================================================================= */
+
+.ppc-qv-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #b5aba0;
+  margin-bottom: 12px;
+}
+
+/* =========================================================================
+   Product Details
+   ========================================================================= */
+
+.ppc-qv-details {
+  opacity: 0;
+  animation: ppc-qv-up 0.4s ease forwards 0.2s;
+}
+
+.ppc-qv-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.ppc-qv-detail {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0ebe5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ppc-qv-detail:nth-child(odd) { padding-right: 16px; }
+.ppc-qv-detail:nth-child(even) { padding-left: 16px; border-left: 1px solid #f0ebe5; }
+
+.ppc-qv-detail-key {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #b5aba0;
+}
+
+.ppc-qv-detail-val {
+  font-size: 13px;
+  color: #3a352f;
+  line-height: 1.3;
+}
+
+/* =========================================================================
+   Description
+   ========================================================================= */
+
+.ppc-qv-desc {
+  opacity: 0;
+  animation: ppc-qv-up 0.4s ease forwards 0.24s;
+}
+
+.ppc-qv-desc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ppc-qv-desc-item {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #6b6159;
+  padding-left: 14px;
+  position: relative;
+}
+
+.ppc-qv-desc-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c96442;
+  opacity: 0.4;
+}
+
+/* =========================================================================
+   Review Tabs
+   ========================================================================= */
+
+.ppc-qv-reviews-section {
+  opacity: 0;
+  animation: ppc-qv-up 0.4s ease forwards 0.28s;
+}
+
+.ppc-qv-tabs {
+  display: flex;
+  gap: 4px;
+  background: #f0ebe5;
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 14px;
+}
+
+.ppc-qv-tab {
+  flex: 1;
+  border: none;
+  background: none;
+  color: #a69d93;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.02em;
+}
+
+.ppc-qv-tab:hover { color: #6b6159; }
+
+.ppc-qv-tab-positive.ppc-qv-tab-active {
+  background: #fff;
+  color: #3d7a5a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.ppc-qv-tab-negative.ppc-qv-tab-active {
+  background: #fff;
+  color: #c25650;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.ppc-qv-tab-count { font-weight: 400; opacity: 0.5; margin-left: 3px; }
+
+/* =========================================================================
+   Review Cards
+   ========================================================================= */
+
+.ppc-qv-reviews { display: flex; flex-direction: column; }
+
+.ppc-qv-review {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0ebe5;
+  opacity: 0;
+  animation: ppc-qv-up 0.3s ease forwards;
+}
+
+.ppc-qv-review:last-child { border-bottom: none; }
+.ppc-qv-review-stars { display: flex; gap: 1px; margin-bottom: 5px; }
+.ppc-qv-review-star { width: 11px; height: 11px; }
+
+.ppc-qv-review-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1715;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.ppc-qv-review-body {
+  font-size: 12.5px;
+  color: #6b6159;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.ppc-qv-review-body:hover { color: #3a352f; }
+
+.ppc-qv-review-body.ppc-qv-expanded {
+  -webkit-line-clamp: unset;
+  display: block;
+}
+
+.ppc-qv-review-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #b5aba0;
+}
+
+.ppc-qv-verified {
+  font-size: 10px;
+  font-weight: 600;
+  color: #c96442;
+  background: rgba(201, 100, 66, 0.08);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* =========================================================================
+   Empty / Error / Skeleton
+   ========================================================================= */
+
+.ppc-qv-empty {
+  text-align: center;
+  padding: 20px 0;
+  color: #b5aba0;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.ppc-qv-error {
+  text-align: center;
+  padding: 40px 24px;
+  color: #a69d93;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ppc-qv-retry {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  border: 1px solid #ebe6e0;
+  border-radius: 6px;
+  background: none;
+  color: #1a1715;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ppc-qv-retry:hover { background: #f0ebe5; }
+
+.ppc-qv-skel-block {
+  background: #ebe6e0;
+  border-radius: 5px;
+  animation: ppc-qv-shimmer 1.6s ease infinite;
+}
+
+.ppc-qv-skel-title { height: 22px; width: 80%; margin-bottom: 16px; }
+.ppc-qv-skel-meta { height: 28px; width: 55%; margin-bottom: 14px; }
+.ppc-qv-skel-ship { height: 40px; width: 100%; margin-bottom: 20px; }
+.ppc-qv-skel-row { height: 14px; margin-bottom: 10px; }
+.ppc-qv-skel-w60 { width: 60%; }
+.ppc-qv-skel-w80 { width: 80%; }
+.ppc-qv-skel-w40 { width: 40%; }
+.ppc-qv-skel-w100 { width: 100%; }
+.ppc-qv-skel-divider { height: 1px; width: 100%; margin: 20px 0; }
+
+/* =========================================================================
+   Animations
+   ========================================================================= */
+
+@keyframes ppc-qv-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ppc-qv-shimmer {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.65; }
+}
